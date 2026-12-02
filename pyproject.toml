@@ -1,0 +1,124 @@
+[project]
+name = "circuitpython-mcp7940"
+version = "0.1.0"
+description = "CircuitPython driver for the Microchip MCP7940M/MCP7940N I2C real-time clock/calendars"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Mike Mabey", email = "email@mikemabey.com" },
+]
+keywords = [
+    "blinka",
+    "circuitpython",
+    "hardware",
+    "i2c",
+    "mcp7940",
+    "mcp7940m",
+    "mcp7940n",
+    "micropython",
+    "real-time-clock",
+    "rtc",
+    "rtcc",
+]
+classifiers = [
+    # Not hardware-verified yet: stays Pre-Alpha (and off PyPI) until it runs against real silicon.
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Embedded Systems",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Hardware",
+]
+dependencies = [
+    "circuitpython-stubs>=10.3.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/mmabey/circuitpython-mcp7940"
+Repository = "https://github.com/mmabey/circuitpython-mcp7940"
+Issues = "https://github.com/mmabey/circuitpython-mcp7940/issues"
+
+[dependency-groups]
+dev = [
+    # Provides `board`/`busio`/`digitalio` so examples/hw_*.py resolve for ruff/ty - not
+    # used by the host test suite, which talks to a fake bus double instead.
+    "adafruit-blinka>=10.4.0",
+    "circup>=3.2.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mcp7940"
+module-root = ""
+
+# Read by circuitpython-build-tools (not our build backend, see [build-system] above) to pin
+# exactly what it bundles. Without this it falls back to legacy autodetection, which sweeps
+# every other top-level .py file (tests/*.py included) into the bundle output.
+[tool.setuptools]
+packages = ["mcp7940"]
+
+[tool.ty.src]
+include = ["mcp7940", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = [
+    "A",
+    "ANN",
+    "ASYNC",
+    "B",  # Should be enabled by default
+    "BLE",
+    "C4",
+    "C90",
+    "COM",
+    "DTZ",
+    "E",  # Should be enabled by default
+    "EM",
+    "EXE",
+    "F",  # Should be enabled by default
+    "FLY",
+    "FURB",
+    "I",
+    "ICN",
+    "INP",
+    "ISC",
+    "N",
+    "PIE",
+    "PLC",
+    "PLE",
+    "PLR",
+    "PLW",
+    "PT",
+    "PTH",
+    "PYI",
+    "Q",
+    "RET",
+    "RSE",
+    "RUF",  # Should be enabled by default
+    "S",
+    "SIM",
+    "T100",
+    "TC",
+    "TID",
+    "TRY",
+    "UP",  # Should be enabled by default
+    "W",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "INP001", "PLR2004", "PLR0913"]
+"examples/**" = ["INP001", "PLR2004", "T201"]
